@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
-const pdfParse = require("pdf-parse");
+// pdf-parse v1: seedha lib file require karte hain, warna Vercel par test file na milne ka error aata hai
+const pdfParse = require("pdf-parse/lib/pdf-parse.js");
 const genrateInterviewReport = require("../services/ai.service");
 const interviewReportModel = require("../models/interviewReport.model");
 
@@ -23,16 +24,9 @@ async function genrateInterviewReportController(req, res) {
                 });
             }
 
-            // pdf-parse v2 ka documented tareeka: { data: buffer }
-            const parser = new pdfParse.PDFParse({ data: req.file.buffer });
-
-            try {
-                const pdfData = await parser.getText();
-                resumeContent = pdfData.text;
-            } finally {
-                // parser ko hamesha band karo, warna memory leak hota hai
-                await parser.destroy();
-            }
+            // pdf-parse v1: buffer do, text milta hai
+            const pdfData = await pdfParse(req.file.buffer);
+            resumeContent = pdfData.text;
         }
 
         const interViewReportByAi = await genrateInterviewReport({
