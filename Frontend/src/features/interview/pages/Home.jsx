@@ -167,9 +167,11 @@ const Home = () => {
                                     Generated on {new Date(report.createdAt).toLocaleDateString()}
                                 </p>
 
-                                <p className={`match-score ${report.matchScore >= 80 ? 'score-high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>
-                                    Match Core: {report.matchScore}%
-                                </p>
+                                {report.matchScore != null && (
+                                    <p className={`match-score ${report.matchScore >= 80 ? 'score-high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>
+                                        Match Core: {report.matchScore}%
+                                    </p>
+                                )}
                             </li>
                         ))}
                     </ul>
